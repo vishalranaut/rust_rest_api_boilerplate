@@ -24,6 +24,21 @@ pub fn check_valid_name(text: &str, max_size: usize, min_size: usize) -> bool {
     };
 }
 
+#[cfg(test)]
+mod tests {
+    use super::{check_valid_name, check_valid_text};
+
+    #[test]
+    fn optional_name_and_required_text_have_distinct_empty_rules() {
+        assert!(check_valid_name("", 6, 2));
+        assert!(!check_valid_text("", 6, 2));
+        for (input, valid) in [("a", false), ("ab", true), ("abcdef", true), ("abcdefg", false)] {
+            assert_eq!(check_valid_name(input, 6, 2), valid);
+            assert_eq!(check_valid_text(input, 6, 2), valid);
+        }
+    }
+}
+
 //hash text
 pub fn hash_text(text: String, cost: u32) -> Result<String, Status> {
     return match hash(text, cost) {
